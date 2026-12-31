@@ -36,9 +36,6 @@ public class Reboque {
     private StatusReboque status;
     @Column(length = 500)
     private String observacoes;
-    @ManyToOne
-    @JoinColumn(name = "cliente_id")
-    private Cliente cliente;
     @OneToMany(mappedBy = "reboque")
     private List<Manutencao> manutencoes = new ArrayList<>();
 
