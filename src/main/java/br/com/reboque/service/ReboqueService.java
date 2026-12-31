@@ -110,4 +110,10 @@ public class ReboqueService {
 
         reboqueRepository.delete(reboque);
     }
+
+    @Transactional(readOnly = true)
+    public Page<ReboqueDto> listarTodos(Pageable pageable) {
+        return reboqueRepository.findAll(pageable)
+                .map(reboque -> modelMapper.map(reboque, ReboqueDto.class));
+    }
 }
