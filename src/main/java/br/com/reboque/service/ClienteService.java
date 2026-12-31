@@ -6,7 +6,7 @@ import br.com.reboque.dto.ClienteResponseDto;
 import br.com.reboque.entity.Cliente;
 import br.com.reboque.exceptions.ClienteJaAtivoException;
 import br.com.reboque.exceptions.ClienteJaInativoException;
-import br.com.reboque.exceptions.ClientenaoEncontradoException;
+import br.com.reboque.exceptions.ClienteNaoEncontradoException;
 import br.com.reboque.exceptions.RecursoDuplicadoException;
 import br.com.reboque.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
@@ -45,14 +45,14 @@ public class ClienteService {
 
     private Cliente buscarClienteAtivoOuLancarExcecao(Long id) {
         return clienteRepository.findByIdAndAtivoTrue(id)
-                .orElseThrow(() -> new ClientenaoEncontradoException(
+                .orElseThrow(() -> new ClienteNaoEncontradoException(
                         "Cliente ativo não encontrado."
                 ));
     }
     @Transactional(readOnly = true)
     public ClienteResponseDto buscarPorId(Long id){
         var cliente = clienteRepository.findByIdAndAtivoTrue(id).orElseThrow(
-                ()->new ClientenaoEncontradoException(
+                ()->new ClienteNaoEncontradoException(
                         "Este cliente não foi encontrado !"
                 ));
         return modelMapper.map(cliente,ClienteResponseDto.class);
@@ -68,7 +68,7 @@ public class ClienteService {
     @Transactional(readOnly = true)
     public ClienteResponseDto buscarPorRg(String rg){
         var cliente = clienteRepository.findByRgAndAtivoTrue(rg).orElseThrow(
-                ()-> new ClientenaoEncontradoException(
+                ()-> new ClienteNaoEncontradoException(
                         "Este cliente ão foi encontrado !"
                 ));
         return modelMapper.map(cliente, ClienteResponseDto.class);
@@ -110,7 +110,7 @@ public class ClienteService {
 
     private Cliente buscarOuLancarExcessao(Long id) {
         return clienteRepository.findById(id).orElseThrow(
-                ()-> new ClientenaoEncontradoException(
+                ()-> new ClienteNaoEncontradoException(
                         "Este cliente não foi encontrado !"
                 ));
     }

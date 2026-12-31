@@ -1,5 +1,6 @@
 package br.com.reboque.entity;
 
+import br.com.reboque.enums.StatusLocacao;
 import br.com.reboque.enums.StatusReboque;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -38,6 +39,36 @@ public class Locacao {
     private Reboque reboque;
     @Column(length = 500)
     private String observacoes;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    public StatusLocacao status;
 
+    @PrePersist
+    public void prePersist() {
+        if (this.status == null) {
+            this.status = StatusLocacao.AGENDADA;
+        }
+    }
+
+    public void iniciar() {
+        if (this.status != StatusLocacao.AGENDADA) {
+            throw new IllegalStateException("Apenas locações agendadas podem ser iniciadas.");
+        }
+        this.status = StatusLocacao.EM_ANDAMENTO;
+    }
+
+    public void finalizar() {
+        if (this.status != StatusLocacao.EM_ANDAMENTO) {
+            throw new IllegalStateException("Apenas locações em andamento podem ser finalizadas.");
+        }
+        this.status = StatusLocacao.FINALIZADA;
+    }
+
+    public void cancelar() {
+        if (this.status == StatusLocacao.FINALIZADA || this.status == StatusLocacao.CANCELADA) {
+            throw new IllegalStateException("Não é possível cancelar uma locação já finalizada ou cancelada.");
+        }
+        this.status = StatusLocacao.CANCELADA;
+    }
 
 }

@@ -4,7 +4,6 @@ import br.com.reboque.dto.MensagemDeErro;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -34,7 +33,7 @@ public class GlobalExceptionHandler {
                 ));
     }
 
-    @ExceptionHandler(ClientenaoEncontradoException.class)
+    @ExceptionHandler(ClienteNaoEncontradoException.class)
     public ResponseEntity<MensagemDeErro>clienteNaoEncontrado(){
         var mensagem = new MensagemDeErro(HttpStatus.NOT_FOUND,"Cliente não encontrado.");
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(mensagem);

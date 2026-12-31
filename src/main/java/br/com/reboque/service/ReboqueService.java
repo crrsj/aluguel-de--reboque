@@ -3,6 +3,7 @@ package br.com.reboque.service;
 
 import br.com.reboque.dto.ReboqueAtualizadoDto;
 import br.com.reboque.dto.ReboqueDto;
+import br.com.reboque.dto.ReboqueResponseDto;
 import br.com.reboque.entity.Reboque;
 import br.com.reboque.enums.StatusReboque;
 import br.com.reboque.exceptions.ReboqueNaoEncontradoException;
@@ -24,7 +25,7 @@ public class ReboqueService {
     private final ReboqueRepository reboqueRepository;
 
     @Transactional
-    public ReboqueDto salvarReboque(ReboqueDto reboqueDto){
+    public ReboqueResponseDto salvarReboque(ReboqueDto reboqueDto){
         var reboque = modelMapper.map(reboqueDto, Reboque.class);
         if (reboque.getPlaca() != null && !reboque.getPlaca().isBlank()) {
             reboque.setPlaca(reboque.getPlaca().trim().toUpperCase());
@@ -35,7 +36,7 @@ public class ReboqueService {
 
         reboque.setStatus(StatusReboque.DISPONIVEL); // sempre nasce livre
         var novoReboque = reboqueRepository.save(reboque);
-        return modelMapper.map(novoReboque,ReboqueDto.class);
+        return modelMapper.map(novoReboque,ReboqueResponseDto.class);
     }
 
     /*
@@ -62,19 +63,19 @@ public class ReboqueService {
      */
 
     @Transactional(readOnly = true)
-    public ReboqueDto buscarPorId(Long id) {
+    public ReboqueResponseDto buscarPorId(Long id) {
         var reboque = buscarOuLancarExcecao(id);
-        return modelMapper.map(reboque, ReboqueDto.class);
+        return modelMapper.map(reboque, ReboqueResponseDto.class);
     }
 
     @Transactional(readOnly = true)
-    public Page<ReboqueDto> listarDisponiveis(Pageable pageable) {
+    public Page<ReboqueResponseDto> listarDisponiveis(Pageable pageable) {
         return reboqueRepository.findAllByStatus(StatusReboque.DISPONIVEL, pageable)
-                .map(reboque -> modelMapper.map(reboque, ReboqueDto.class));
+                .map(reboque -> modelMapper.map(reboque, ReboqueResponseDto.class));
     }
 
     @Transactional
-    public ReboqueDto atualizarReboque(Long id, ReboqueAtualizadoDto dto) {
+    public ReboqueResponseDto atualizarReboque(Long id, ReboqueAtualizadoDto dto) {
         var reboque = buscarOuLancarExcecao(id);
 
         if (dto.getPlaca() != null && !dto.getPlaca().isBlank()) {
@@ -86,7 +87,7 @@ public class ReboqueService {
         }
 
         modelMapper.map(dto, reboque);
-        return modelMapper.map(reboque, ReboqueDto.class);
+        return modelMapper.map(reboque, ReboqueResponseDto.class);
     }
 
     private Reboque buscarOuLancarExcecao(Long id) {
@@ -95,9 +96,9 @@ public class ReboqueService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ReboqueDto> listarPorStatus(StatusReboque status, Pageable pageable) {
+    public Page<ReboqueResponseDto> listarPorStatus(StatusReboque status, Pageable pageable) {
         return reboqueRepository.findAllByStatus(status, pageable)
-                .map(reboque -> modelMapper.map(reboque, ReboqueDto.class));
+                .map(reboque -> modelMapper.map(reboque, ReboqueResponseDto.class));
     }
 
     @Transactional
@@ -112,8 +113,8 @@ public class ReboqueService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ReboqueDto> listarTodos(Pageable pageable) {
+    public Page<ReboqueResponseDto> listarTodos(Pageable pageable) {
         return reboqueRepository.findAll(pageable)
-                .map(reboque -> modelMapper.map(reboque, ReboqueDto.class));
+                .map(reboque -> modelMapper.map(reboque, ReboqueResponseDto.class));
     }
 }
