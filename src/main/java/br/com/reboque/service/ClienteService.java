@@ -45,12 +45,16 @@ public class ClienteService {
 
     private Cliente buscarClienteAtivoOuLancarExcecao(Long id) {
         return clienteRepository.findByIdAndAtivoTrue(id)
-                .orElseThrow(() -> new ClientenaoEncontradoException("Cliente ativo não encontrado."));
+                .orElseThrow(() -> new ClientenaoEncontradoException(
+                        "Cliente ativo não encontrado."
+                ));
     }
     @Transactional(readOnly = true)
     public ClienteResponseDto buscarPorId(Long id){
         var cliente = clienteRepository.findByIdAndAtivoTrue(id).orElseThrow(
-                ()->new ClientenaoEncontradoException("Este cliente não foi encontrado !"));
+                ()->new ClientenaoEncontradoException(
+                        "Este cliente não foi encontrado !"
+                ));
         return modelMapper.map(cliente,ClienteResponseDto.class);
     }
 
@@ -64,7 +68,9 @@ public class ClienteService {
     @Transactional(readOnly = true)
     public ClienteResponseDto buscarPorRg(String rg){
         var cliente = clienteRepository.findByRgAndAtivoTrue(rg).orElseThrow(
-                ()-> new ClientenaoEncontradoException("Este cliente ão foi encontrado !"));
+                ()-> new ClientenaoEncontradoException(
+                        "Este cliente ão foi encontrado !"
+                ));
         return modelMapper.map(cliente, ClienteResponseDto.class);
     }
 
@@ -81,7 +87,9 @@ public class ClienteService {
         var cliente = buscarClienteAtivoOuLancarExcecao(id);
 
         if (Boolean.FALSE.equals(cliente.getAtivo())) {
-            throw new ClienteJaInativoException("Este cliente já está inativo.");
+            throw new ClienteJaInativoException(
+                    "Este cliente já está inativo."
+            );
         }
 
         cliente.desativarCliente();
@@ -92,7 +100,9 @@ public class ClienteService {
         var cliente = buscarOuLancarExcessao(id);
 
         if (Boolean.TRUE.equals(cliente.getAtivo())) {
-            throw new ClienteJaAtivoException("Este cliente já está ativo.");
+            throw new ClienteJaAtivoException(
+                    "Este cliente já está ativo."
+            );
         }
 
         cliente.ativarCliente();
@@ -100,6 +110,8 @@ public class ClienteService {
 
     private Cliente buscarOuLancarExcessao(Long id) {
         return clienteRepository.findById(id).orElseThrow(
-                ()-> new ClientenaoEncontradoException("Este cliente ão foi encontrado !"));
+                ()-> new ClientenaoEncontradoException(
+                        "Este cliente não foi encontrado !"
+                ));
     }
 }
