@@ -46,7 +46,7 @@ public class ReboqueController {
         if (status != null) {
             return ResponseEntity.status(HttpStatus.OK).body(reboqueService.listarPorStatus(status,pageable));
         }
-        return ResponseEntity.ok(reboqueService.listarTodos(pageable));
+        return ResponseEntity.status(HttpStatus.OK).body(reboqueService.listarTodos(pageable));
     }
 
     @PutMapping("/{id}")
@@ -59,6 +59,6 @@ public class ReboqueController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluirReboque(@PathVariable Long id) {
         reboqueService.excluirReboque(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
